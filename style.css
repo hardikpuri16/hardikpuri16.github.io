@@ -197,10 +197,10 @@ img { display: block; max-width: 100%; height: auto; }
 .principles li:nth-child(2) .card__n { background: color-mix(in oklab, var(--a2) 22%, transparent); color: var(--a2); }
 .principles li:nth-child(3) .card__n { background: color-mix(in oklab, var(--a3) 22%, transparent); color: var(--a3); }
 .about__interests { margin-top: 32px; color: var(--ink-3); }
-.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; }
-.courses .meta { margin-bottom: 10px; color: var(--a1); }
-.courses h3 { margin-bottom: 8px; font-size: 1.125rem; }
-.courses p:last-child { color: var(--ink-2); font-size: 15px; }
+.courses__h { display: block; margin: 16px 0 0; }
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 6px 24px; margin-top: 10px; color: var(--ink-2); font-size: 15px; }
+.courses li { display: flex; gap: 10px; align-items: baseline; }
+.courses .mono { flex: none; width: 5.5em; color: var(--a1); font-size: 13px; }
 .toolbox { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; }
 .toolbox h3 { margin-bottom: 16px; }
 
