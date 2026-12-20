@@ -101,8 +101,6 @@ img { display: block; max-width: 100%; height: auto; }
 .trail span { position: absolute; left: 0; top: 0; width: 440px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--a1) 55%, transparent), transparent 65%); filter: blur(30px); opacity: 0; transition: opacity 0.6s ease; will-change: transform; }
 .trail span:last-child { width: 300px; background: radial-gradient(circle, color-mix(in oklab, var(--a2) 50%, transparent), transparent 65%); }
 .trail.is-active span { opacity: 0.55; }
-.badge { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 6px 14px 6px 10px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--card); font-size: 14px; color: var(--ink-2); }
-.badge__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a1); box-shadow: 0 0 0 4px color-mix(in oklab, var(--a1) 25%, transparent); }
 .hero__title { max-width: 18ch; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; }
 .hero__lead { max-width: 56ch; margin-top: 28px; color: var(--ink-2); font-size: clamp(1.05rem, 1vw + 0.8rem, 1.25rem); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
