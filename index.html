@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Hardik Puri | Data &amp; Risk Analyst</title>
+  <meta name="description" content="Hardik Puri: data scientist and Computational Mathematics &amp; Statistics student at the University of Waterloo. Experimentation, market surveillance and finance research.">
+  <meta property="og:title" content="Hardik Puri | Data &amp; Risk Analyst">
+  <meta property="og:description" content="Experimentation, market surveillance and finance research, built to survive someone checking the numbers.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Hardik Puri","jobTitle":"Data Scientist","url":"https://hardikpuri16.github.io","address":{"@type":"PostalAddress","addressLocality":"Waterloo","addressRegion":"ON","addressCountry":"CA"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Waterloo"},"knowsAbout":["Python","SQL","Experiment design","Causal inference","Credit risk","IFRS 9 and CECL","Market surveillance","Event studies","LightGBM","Power BI"],"sameAs":["https://github.com/hardikpuri16","https://www.linkedin.com/in/hardik-puri-1574b2281/"]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+  <div class="trail" aria-hidden="true"><span></span><span></span></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="nav__pill">
+      <a class="nav__brand" href="#top"><span class="nav__mono">HP</span> Hardik Puri</a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--light btn--sm" href="#contact">Let’s talk</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" tabindex="-1" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <!-- EDIT: add your start date, e.g. "from May 2027" -->
+        <p class="badge"><span class="badge__dot"></span> Open to data and risk analyst roles · Waterloo, ON</p>
+        <h1 id="hero-title" class="hero__title">I turn <span class="grad">messy data</span> into decisions people can act on.</h1>
+        <p class="hero__lead">I’m a Computational Mathematics &amp; Statistics student at the University of Waterloo and a data scientist at Enoki Hospitality. I design experiments, build models and audit data, for a bank, a provincial ministry and a restaurant group so far.</p>
+        <div class="hero__actions">
+          <a class="btn btn--accent" href="#work">See my work <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/hardik-puri-1574b2281/">LinkedIn</a>
+          <!-- Résumé hidden until resume.pdf is added to this folder: <a class="btn btn--ghost" href="resume.pdf">Résumé</a> -->
+        </div>
+      </div>
+      <a class="hero__scroll" href="#work" aria-label="Scroll to work">Scroll</a>
+    </section>
+
+    <!-- 01 WORK -->
+    <section class="section" id="work" tabindex="-1" aria-labelledby="work-h">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker"><span>01</span> / Selected work</p>
+          <h2 id="work-h">Projects that grew out of my <span class="grad">own interests</span>.</h2>
+          <p class="section__lead">A credit-risk model, a surveillance model, a market event study and a transit app. Each write-up states what the work can and can’t claim, and all four are on GitHub.</p>
+        </header>
+
+        <div class="projects">
+          <article class="project reveal" style="--tone: var(--a1)">
+            <div class="project__visual">
+              <span class="project__num" aria-hidden="true">01</span>
+              <img class="chart" src="images/mortgage.svg" alt="Bar chart: lifetime (CECL) loss by IFRS 9 stage. Stage 1 rises from $3.1m to $9.1m under the Fed severely adverse scenario" width="1200" height="900" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="project__body">
+              <p class="meta"><span class="dot"></span>Credit risk · 2026</p>
+              <h3>Mortgage losses under a Fed stress test</h3>
+              <p class="project__tagline">Lifetime loss more than doubles, and delinquency has a memory.</p>
+              <p>A macro-conditioned roll-rate model of 300,000 Freddie Mac mortgages, built from the raw loan files through to IFRS 9 and CECL expected credit loss under the Federal Reserve’s 2026 scenarios.</p>
+              <ul class="tags"><li>Python</li><li>Multinomial logit</li><li>Markov chains</li><li>IFRS 9 / CECL</li><li>pytest</li></ul>
+              <dl class="facts">
+                <div><dt>Loan-months</dt><dd>21.3M</dd></div>
+                <div><dt>Lifetime loss under stress</dt><dd>$4.9m → $11.9m</dd></div>
+                <div><dt>Out-of-time AUC</dt><dd>0.79</dd></div>
+              </dl>
+              <button class="link-btn" type="button" command="show-modal" commandfor="case-1">Read the case study <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project reveal" style="--tone: var(--a2)">
+            <div class="project__visual">
+              <span class="project__num" aria-hidden="true">02</span>
+              <img class="chart" src="images/spoofing.svg" alt="Bar chart: at the alert level catching half the easy episodes, LightGBM catches 37% of medium and 25% of hard; rules catch none; Isolation Forest 10%" width="1200" height="900" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="project__body">
+              <p class="meta"><span class="dot"></span>Market surveillance · 2026</p>
+              <h3>Detecting spoofing in Nasdaq order book data</h3>
+              <p class="project__tagline">Rules catch the blatant cases; only the supervised model catches subtle ones.</p>
+              <p>Public data has no labelled spoofing, so I rebuilt the order book from raw Nasdaq ITCH messages, injected 1,000 calibrated spoofing episodes and compared threshold rules, Isolation Forest and LightGBM.</p>
+              <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>LightGBM</li><li>pytest</li></ul>
+              <dl class="facts">
+                <div><dt>Order book events</dt><dd>4.6M</dd></div>
+                <div><dt>PR-AUC (base rate 0.0009)</dt><dd>0.24</dd></div>
+                <div><dt>Hard cases caught (rules: 0%)</dt><dd>25%</dd></div>
+              </dl>
+              <button class="link-btn" type="button" command="show-modal" commandfor="case-2">Read the case study <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project reveal" style="--tone: var(--a3)">
+            <div class="project__visual">
+              <span class="project__num" aria-hidden="true">03</span>
+              <img class="chart" src="images/event-study.svg" alt="Line chart: cumulative abnormal return after conduct news, forced CEO exits and unplanned CEO exits, all drifting to about −1% by day 20" width="1200" height="900" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="project__body">
+              <p class="meta"><span class="dot"></span>Finance research · 2026</p>
+              <h3>Does leader conduct news move stock prices?</h3>
+              <p class="project__tagline">Not in clean cases.</p>
+              <p>A pre-registered, blind-coded event study of S&amp;P 500 firms from 2005 to 2025. In the 33 cleanest of 113 hand-collected first reports, the three-day abnormal return is −0.62% (p = 0.169), too small to tell from zero.</p>
+              <ul class="tags"><li>Python</li><li>SEC EDGAR</li><li>BigQuery / GDELT</li><li>CRSP via WRDS</li><li>LaTeX</li></ul>
+              <dl class="facts">
+                <div><dt>First reports collected</dt><dd>113</dd></div>
+                <div><dt>Clean-event return</dt><dd>−0.62%</dd></div>
+                <div><dt>Numbers auto-checked</dt><dd>173</dd></div>
+              </dl>
+              <button class="link-btn" type="button" command="show-modal" commandfor="case-3">Read the case study <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project reveal" style="--tone: var(--a1)">
+            <div class="project__visual">
+              <span class="project__num" aria-hidden="true">04</span>
+              <img class="chart" src="images/grt-sun-seat.svg" alt="Seat map of a bus in winter: front single seats are in direct sun for about 37% of the ride, rear aisle seats for about 7–10%" width="1200" height="900" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="project__body">
+              <p class="meta"><span class="dot"></span>Geospatial · Web app · 2026</p>
+              <h3>GRT Sun Seat</h3>
+              <p class="project__tagline">Which bus seat stays out of the sun?</p>
+              <p>A seat-level sun model of every Grand River Transit weekday trip. Pick where you board and get off, and the app draws a heat map of the bus with a one-line answer, like “Sit right side, window, rows 7–10”.</p>
+              <ul class="tags"><li>TypeScript</li><li>Python</li><li>Vite</li><li>GTFS</li><li>Solar geometry</li></ul>
+              <dl class="facts">
+                <div><dt>Weekday trips scored</dt><dd>4,155</dd></div>
+                <div><dt>Winter: sunny side lit</dt><dd>48% of ride</dd></div>
+                <div><dt>Recommended seats lit</dt><dd>10%</dd></div>
+              </dl>
+              <button class="link-btn" type="button" command="show-modal" commandfor="case-4">Read the case study <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 EXPERIENCE -->
+    <section class="section" id="experience" tabindex="-1" aria-labelledby="exp-h">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker"><span>02</span> / Where I’ve worked</p>
+          <h2 id="exp-h">Work experience.</h2>
+          <p class="section__lead">Co-op terms and part-time roles, newest first.</p>
+        </header>
+        <ol class="timeline">
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>Enoki Hospitality</h3>
+              <p class="meta">Sep 2026 – present</p>
+            </div>
+            <p class="role__title">Data Scientist (co-op)</p>
+            <p>I run data science for a delivery kitchen and treat it like a risk desk: slow orders are tail risk, so I design for the P90, not the average.</p>
+            <ul class="role__points">
+              <li>Designed a randomised dose-response experiment (51 outlets, 17 blocks, 3 spend levels) to measure marketing ROI. A simulation power analysis showed the original design had only a 27% chance of detecting the effect for one brand group.</li>
+              <li>Built holdout tests with synthetic control and difference-in-differences, and calibrated the stop rules. A naive −10% rule would have fired on noise alone 23%+ of the time.</li>
+              <li>Built a kitchen-capacity simulation with gate criteria set in advance; baseline P90 prep time 20.4 min (95% CI 19.8–20.8, n = 3,352 orders).</li>
+              <li>Automated POS data into daily sales, a festival-adjusted forecast (9% daily error) and time-of-day alerts that flagged a significant late-night order drop (p = 0.004).</li>
+            </ul>
+          </li>
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>Ontario Ministry of Infrastructure</h3>
+              <p class="meta">May – Aug 2026</p>
+            </div>
+            <p class="role__title">Research Analyst (co-op), IDAU · Toronto</p>
+            <ul class="role__points">
+              <li>Audited a provincial infrastructure database (15K–50K records) with SQL duplicate-detection logic in SSMS. Found 21% of records were duplicates and wrote the remediation scripts.</li>
+              <li>Cross-referenced records against other ministry systems with SQL joins, surfacing 130+ discrepancies.</li>
+              <li>Wrote and presented 2 quarterly Ontario Build Reports on signage and infrastructure impact trends.</li>
+            </ul>
+          </li>
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>Fairstone Bank</h3>
+              <p class="meta">Sep – Dec 2025</p>
+            </div>
+            <p class="role__title">Data Analyst (co-op) · Toronto</p>
+            <ul class="role__points">
+              <li>Cross-sell modelling for a consumer lender, with a 14% conversion lift.</li>
+              <li>Built Amazon QuickSight dashboards tracking customer churn and the customer funnel for cross-functional teams.</li>
+              <li>Segmented customers by age and geography using SQL on Amazon Athena to target marketing campaigns.</li>
+            </ul>
+          </li>
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>WAT.ai</h3>
+              <p class="meta">Sep – Dec 2025</p>
+            </div>
+            <p class="role__title">Applied Machine Learning Engineer (part-time)</p>
+            <ul class="role__points">
+              <li>Queried and preprocessed large datasets with SQL on Azure Synapse, making the data pipeline 30% more efficient.</li>
+              <li>Built NLP sentiment pipelines in Python, TensorFlow and Azure ML for mental-health campaigns, lifting outreach engagement by 35%.</li>
+            </ul>
+          </li>
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>Computer Empire</h3>
+              <p class="meta">Aug – Dec 2024</p>
+            </div>
+            <p class="role__title">Data Analyst (part-time)</p>
+            <ul class="role__points">
+              <li>Forecast demand for 5+ electronics categories with Python and TensorFlow, improving inventory turnover by 15%.</li>
+              <li>Built a gradient boosting model on wholesale transactions across 6+ product lines to recommend price changes (SQL, Excel, VBA), cutting pricing errors by 12%.</li>
+              <li>Built Power BI dashboards for inventory turnover and fulfilment time, improving supply chain efficiency by 20%.</li>
+            </ul>
+          </li>
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>Enoki Hospitality</h3>
+              <p class="meta">Apr – Sep 2023</p>
+            </div>
+            <p class="role__title">Data Analyst (intern)</p>
+            <p>Built financial models in Excel and Python that reshaped pricing and cut variable costs by 10%, plus a monthly Tableau KPI dashboard for internal stakeholders.</p>
+          </li>
+          <li class="role reveal">
+            <div class="role__head">
+              <h3>University of Waterloo</h3>
+              <p class="meta">2023 – 2028</p>
+            </div>
+            <p class="role__title">Bachelor’s, Computational Mathematics &amp; Statistics (co-op)</p>
+            <p><a href="#coursework">See relevant coursework</a></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 COURSEWORK -->
+    <section class="section" id="coursework" tabindex="-1" aria-labelledby="course-h">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker"><span>03</span> / Coursework</p>
+          <h2 id="course-h">Relevant coursework.</h2>
+          <p class="section__lead">University of Waterloo, Computational Mathematics &amp; Statistics.</p>
+        </header>
+        <ul class="courses">
+          <li class="card reveal"><p class="meta">STAT 330</p><h3>Mathematical Statistics</h3><p>Likelihood, estimation and hypothesis testing.</p></li>
+          <li class="card reveal"><p class="meta">STAT 331</p><h3>Applied Linear Models</h3><p>Linear regression, inference and model diagnostics.</p></li>
+          <li class="card reveal"><p class="meta">STAT 333</p><h3>Stochastic Processes 1</h3><p>Markov chains and Poisson processes.</p></li>
+          <li class="card reveal"><p class="meta">STAT 341</p><h3>Computational Statistics and Data Analysis</h3><p>Simulation, resampling and optimization for data analysis.</p></li>
+          <li class="card reveal"><p class="meta">MATH 235</p><h3>Linear Algebra 2</h3><p>Vector spaces, orthogonality and diagonalization.</p></li>
+          <li class="card reveal"><p class="meta">MATH 239</p><h3>Introduction to Combinatorics</h3><p>Enumeration and graph theory.</p></li>
+          <li class="card reveal"><p class="meta">CO 250</p><h3>Introduction to Optimization</h3><p>Linear and integer programming, duality.</p></li>
+          <li class="card reveal"><p class="meta">ECON 206</p><h3>Money and Banking 1</h3><p>The banking system, money and central banking.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 ABOUT -->
+    <section class="section" id="about" tabindex="-1" aria-labelledby="about-h">
+      <div class="container about">
+        <header class="section__head reveal">
+          <p class="kicker"><span>04</span> / How I work</p>
+          <h2 id="about-h">How I approach data.</h2>
+          <p class="section__lead">My best modelling problems have come from a restaurant kitchen, a Waterloo bus and a CEO headline. I like questions where the answer has to hold up when someone checks it, which is why I keep ending up near risk: forecasting the bad tail, testing whether an effect is real, and finding the records that shouldn’t be there.</p>
+        </header>
+        <ul class="principles">
+          <li class="card reveal"><span class="card__n">1</span><h3>Accuracy before speed</h3><p>A naive −10% stop rule looked sensible until simulation showed it would fire on noise alone 23% of the time. I calibrate the rule before anyone acts on it.</p></li>
+          <li class="card reveal"><span class="card__n">2</span><h3>Explain the number</h3><p>A model is only useful if someone can act on it. GRT Sun Seat ends in one line, “Sit right side, window, rows 7–10”, and my ministry reports were written for people who don’t read SQL.</p></li>
+          <li class="card reveal"><span class="card__n">3</span><h3>Assume the data is wrong until checked</h3><p>21% of a provincial database turned out to be duplicates. I audit my own work the same way, and have caught mislabelled test arms and corrected my own over-claim.</p></li>
+        </ul>
+        <p class="about__interests reveal">Outside work: music production, cooking and chess.</p>
+      </div>
+    </section>
+
+    <!-- 05 TOOLBOX -->
+    <section class="section" id="toolbox" tabindex="-1" aria-labelledby="tools-h">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker"><span>05</span> / Toolbox</p>
+          <h2 id="tools-h">What I use to get it done.</h2>
+          <p class="section__lead">Tools and methods I’ve used in real work.</p>
+        </header>
+        <div class="toolbox">
+          <div class="card reveal"><h3 class="meta">Languages &amp; querying</h3><ul class="tags"><li>Python</li><li>SQL</li><li>C</li><li>Bash</li><li>TypeScript</li><li>VBA</li></ul></div>
+          <div class="card reveal"><h3 class="meta">Risk &amp; finance</h3><ul class="tags"><li>IFRS 9 / CECL</li><li>PD × LGD × EAD</li><li>Stress testing</li><li>Roll-rate models</li><li>Event studies</li><li>Trade surveillance</li><li>Market microstructure</li></ul></div>
+          <div class="card reveal"><h3 class="meta">Statistics &amp; modelling</h3><ul class="tags"><li>Experiment design</li><li>Power analysis</li><li>Diff-in-diff</li><li>Synthetic control</li><li>Fixed-effects regression</li><li>Multinomial logit</li><li>Markov chains</li><li>Bootstrap</li><li>LightGBM</li><li>Isolation Forest</li><li>scikit-learn</li><li>Linear &amp; integer programming</li><li>Simulation</li></ul></div>
+          <div class="card reveal"><h3 class="meta">Data sources &amp; platforms</h3><ul class="tags"><li>pandas</li><li>NumPy</li><li>BigQuery</li><li>Amazon Athena</li><li>Azure Synapse</li><li>SQL Server</li><li>WRDS / CRSP</li><li>SEC EDGAR</li><li>GDELT</li><li>Nasdaq ITCH</li><li>Freddie Mac loan-level data</li><li>FRED</li><li>GTFS</li></ul></div>
+          <div class="card reveal"><h3 class="meta">Reporting &amp; writing</h3><ul class="tags"><li>Power BI</li><li>Amazon QuickSight</li><li>Tableau</li><li>Excel</li><li>Matplotlib</li><li>LaTeX</li><li>Jupyter</li></ul></div>
+          <div class="card reveal"><h3 class="meta">Engineering practice</h3><ul class="tags"><li>Linux</li><li>Git &amp; GitHub</li><li>pytest</li><li>uv</li><li>Vite</li><li>Pre-registration</li><li>Decision logs</li></ul></div>
+          <div class="card reveal"><h3 class="meta">Certifications</h3><ul class="tags"><li>Python for Data Analysis (LinkedIn, 2024)</li><li>Machine Learning with Python (LinkedIn, 2024)</li><li>Excel: Data Validation (LinkedIn, 2025)</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CONTACT -->
+    <section class="section" id="contact" tabindex="-1" aria-labelledby="contact-h">
+      <div class="container">
+        <div class="contact reveal">
+          <p class="kicker"><span>06</span> / Contact</p>
+          <h2 id="contact-h">Get in <span class="grad">touch</span>.</h2>
+          <p class="section__lead">I’m looking for data and risk analyst roles. I’m based in Waterloo, Ontario, and email is the fastest way to reach me.</p>
+          <div class="contact__actions">
+            <a class="btn btn--light" href="mailto:h3puri@uwaterloo.ca"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg> Email me</a>
+            <span class="copy">
+              <button class="btn btn--ghost copy__btn" type="button" command="--copy" commandfor="email" aria-label="Copy email address">
+                <svg class="i i--copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
+                <svg class="i i--done" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
+                <span id="email" class="mono">h3puri@uwaterloo.ca</span>
+              </button>
+              <span class="copy__tip" role="status"></span>
+            </span>
+          </div>
+          <ul class="contact__links">
+            <li><a href="https://github.com/hardikpuri16">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/hardik-puri-1574b2281/">LinkedIn</a></li>
+            <!-- <li><a href="resume.pdf">Résumé (PDF)</a></li> -->
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p>© 2026 Hardik Puri. Based in Waterloo, Ontario.</p>
+      <p>Hand-built with HTML and CSS, hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- CASE STUDIES: one dialog per project card, matched by id -->
+  <dialog id="case-1" class="case" closedby="any" aria-labelledby="case-1-h" style="--tone: var(--a1)">
+    <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
+    <p class="meta"><span class="dot"></span>Credit risk · 2026</p>
+    <h1 id="case-1-h">Mortgage losses under a Fed stress test</h1>
+    <p class="project__tagline">Lifetime loss more than doubles, and delinquency has a memory.</p>
+    <dl class="facts facts--boxed">
+      <div><dt>Mortgages</dt><dd>300,000</dd></div>
+      <div><dt>CECL loss, severe stress</dt><dd>$11.9m</dd></div>
+      <div><dt>Out-of-time AUC</dt><dd>0.79</dd></div>
+    </dl>
+    <h2 class="meta">The question</h2>
+    <p>How much would a mortgage book lose under the Federal Reserve’s 2026 severely adverse scenario, on both the IFRS 9 (used by Canadian banks under OSFI) and CECL bases?</p>
+    <h2 class="meta">The data</h2>
+    <p>Freddie Mac’s Single-Family Loan-Level sample: 50,000 loans per origination year for 2005–2008 and 2012–2013, followed monthly to June 2026 (21.3 million loan-months). State unemployment and house prices from FRED, and the Fed’s 2026 scenarios.</p>
+    <h2 class="meta">The method</h2>
+    <ul class="checks">
+      <li>One multinomial logit per delinquency state, with credit score, current equity, refinance incentive, local unemployment and how long the loan has already been late.</li>
+      <li>Tested the standard Markov assumption and replaced it: a loan 30 days late for one month cures 44% of the time; one late for a year or more cures 7% of the time.</li>
+      <li>Turned the Fed’s national scenarios into state paths, then computed PD × LGD × EAD with IFRS 9 staging and CECL.</li>
+      <li>No vintage dummies, so the economy and loan characteristics have to explain the crisis vintages.</li>
+    </ul>
+    <h2 class="meta">Validation</h2>
+    <p>Out of time (2022–26) the model ranks loans with an AUC of 0.79 and predicts a 0.37% one-year serious-delinquency rate against 0.41% actual. It reproduces 18-year default on the 2005–2008 vintages within 0.8 points. A gradient-boosted benchmark did no better, so the interpretable logit stays. I also found and fixed a join bug that projected each loan with another loan’s probabilities, and added a guard against it.</p>
+    <h2 class="meta">Findings</h2>
+    <p>On a $2.4bn book, lifetime (CECL) loss rises from $4.9m to $11.9m (0.20% to 0.49% of balance). The 12-month IFRS 9 allowance rises much less, from $1.8m to $2.9m, because loans reach default about 14 months after first going 90 days late.</p>
+    <h2 class="meta">Limits</h2>
+    <p>Post-crisis servicing slowed foreclosures, so if disposition speeds up, lifetime loss is understated. COVID forbearance is excluded, staging uses delinquency only, and the loss-severity model has an R² of 0.07. This is Freddie Mac’s sample of conforming loans, not a bank’s portfolio.</p>
+    <p class="case__links"><a href="https://github.com/hardikpuri16/mortgage-roll-rate-ecl/blob/main/paper/paper.pdf">Read the paper (PDF)</a> <a href="https://github.com/hardikpuri16/mortgage-roll-rate-ecl">Code on GitHub</a></p>
+  </dialog>
+
+  <dialog id="case-2" class="case" closedby="any" aria-labelledby="case-2-h" style="--tone: var(--a2)">
+    <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
+    <p class="meta"><span class="dot"></span>Market surveillance · 2026</p>
+    <h1 id="case-2-h">Detecting spoofing in Nasdaq order book data</h1>
+    <p class="project__tagline">Rules catch the blatant cases; only the supervised model catches subtle ones.</p>
+    <dl class="facts facts--boxed">
+      <div><dt>Order book events</dt><dd>4.6M</dd></div>
+      <div><dt>Injected episodes</dt><dd>1,000</dd></div>
+      <div><dt>LightGBM PR-AUC</dt><dd>0.24</dd></div>
+    </dl>
+    <h2 class="meta">The question</h2>
+    <p>Spoofing means placing large orders you plan to cancel, to push the price toward a small order on the other side. Every broker must run surveillance on its own order flow, and the real constraint is how many alerts the investigations team must clear to catch a given share of cases.</p>
+    <h2 class="meta">The data</h2>
+    <p>Nasdaq TotalView-ITCH 5.0 for 30 July 2019: AAPL, AMZN, GOOG, INTC and MSFT, 4.6 million events and 2.3 million orders. I parsed the raw feed and replayed the book myself, checked against where each stock actually traded.</p>
+    <h2 class="meta">The method</h2>
+    <ul class="checks">
+      <li>Injected 200 spoofing episodes per stock in easy, medium and hard tiers, sized from each stock’s own cancelled orders. 30% of the schemes fail, so a detector can’t rely on the fill.</li>
+      <li>16 features per order, using only what was known when the order left the book.</li>
+      <li>Threshold rules, Isolation Forest and LightGBM, each stock scored by models trained on the other four, plus three spoofing styles held out of training.</li>
+    </ul>
+    <h2 class="meta">Validation</h2>
+    <p>On shuffled labels LightGBM falls to the base rate (PR-AUC 0.001), and a unit test checks that no feature changes when the day is cut where an order ends.</p>
+    <h2 class="meta">Findings</h2>
+    <p>At the alert level where each detector catches half of the easy episodes, LightGBM also catches 37% of medium and 25% of hard episodes; the rules catch none. Isolation Forest is near chance: unusual is not the same as suspicious. False alerts per stock on a clean day run 11–455 for LightGBM against 22–1,247 for the rules.</p>
+    <h2 class="meta">Limits</h2>
+    <p>All labels come from my own injected spoofing, on one day and five stocks. The model’s top feature is distance from the best quote, which partly reflects how I placed the spoofs; drawing placement from real large cancelled orders is the next step.</p>
+    <p class="case__links"><a href="https://github.com/hardikpuri16/spoofing-detection/blob/main/docs/methods.md">Methods note</a> <a href="https://github.com/hardikpuri16/spoofing-detection">Code on GitHub</a></p>
+  </dialog>
+
+  <dialog id="case-3" class="case" closedby="any" aria-labelledby="case-3-h" style="--tone: var(--a3)">
+    <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
+    <p class="meta"><span class="dot"></span>Finance research · 2026</p>
+    <h1 id="case-3-h">Does leader conduct news move stock prices?</h1>
+    <p class="project__tagline">Not in clean cases.</p>
+    <dl class="facts facts--boxed">
+      <div><dt>First reports</dt><dd>113</dd></div>
+      <div><dt>Clean events</dt><dd>33</dd></div>
+      <div><dt>Three-day return</dt><dd>−0.62%</dd></div>
+    </dl>
+    <h2 class="meta">The question</h2>
+    <p>Conduct scandals dominate business news, and boards and investors often assume they destroy value. Does news about a leader’s private conduct actually move an S&amp;P 500 firm’s stock price?</p>
+    <h2 class="meta">The data</h2>
+    <p>113 hand-collected first reports from 2005 to 2025, found through four independent routes (a CEO-dismissal database, a GDELT news search on BigQuery, a keyword scan of SEC 8-K filings, and recall), each dated to the first credible report and confirmed by a second source. Returns from CRSP via WRDS.</p>
+    <h2 class="meta">The method</h2>
+    <ul class="checks">
+      <li>Market-model abnormal returns over days −1 to +1, tested with the Kolari–Pynnönen adjustment for events that cluster in time.</li>
+      <li>Conduct coded blind by two coders from packets that hide the firm, leader and date; the second coder was a language model.</li>
+      <li>Events with earnings or other firm news within two trading days are flagged rather than dropped, so the paper shows where the broad effect comes from.</li>
+      <li>Benchmarks: 683 ordinary unplanned CEO exits and a pre-registered sample of blameless personal shocks.</li>
+    </ul>
+    <h2 class="meta">Validation</h2>
+    <p>Hypotheses and tests were fixed before any return was seen, and the test was checked on 1,000 placebo samples first. Every number in the paper is recomputed from the result files by a script (173 checks).</p>
+    <h2 class="meta">Findings</h2>
+    <p>In the 33 cleanest events the mean three-day abnormal return is −0.62% (p = 0.169). A 2% fall would almost always have been detected. Broader samples fall 1.0–1.6%, but those add events that share their days with other firm news. A conduct exit is priced like any unplanned CEO exit.</p>
+    <h2 class="meta">Limits</h2>
+    <p>33 clean events at 27 firms, so a modest fall can’t be ruled out. Tesla carries much weight in the regressions, and a few secondary choices were made after the main result, which the paper lists.</p>
+    <p class="case__links"><a href="https://github.com/hardikpuri16/leader-conduct-event-study/blob/main/paper/paper.pdf">Read the paper (PDF)</a> <a href="https://github.com/hardikpuri16/leader-conduct-event-study">Code on GitHub</a></p>
+  </dialog>
+
+  <dialog id="case-4" class="case" closedby="any" aria-labelledby="case-4-h" style="--tone: var(--a1)">
+    <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
+    <p class="meta"><span class="dot"></span>Geospatial · Web app · 2026</p>
+    <h1 id="case-4-h">GRT Sun Seat</h1>
+    <p class="project__tagline">Which bus seat stays out of the sun?</p>
+    <dl class="facts facts--boxed">
+      <div><dt>Weekday trips</dt><dd>4,155</dd></div>
+      <div><dt>Sunny side lit (winter)</dt><dd>48%</dd></div>
+      <div><dt>Recommended seats lit</dt><dd>10%</dd></div>
+    </dl>
+    <h2 class="meta">The question</h2>
+    <p>Which seat gets the least direct sun for this exact ride? Left versus right is easy; window versus aisle and front versus back depend on the sun’s height, the bus’s heading and where the windows are.</p>
+    <h2 class="meta">The data</h2>
+    <p>Grand River Transit’s open GTFS timetable from the Region of Waterloo. Each stop-to-stop pair is its own ride, because a long route can hide the answer for someone getting off after ten minutes.</p>
+    <h2 class="meta">The method</h2>
+    <ul class="checks">
+      <li>Works out the sun’s position along the ride and tests each seat’s line of sight through the windows of a 40-ft low-floor bus model.</li>
+      <li>Scores every weekday trip end to end: 4,155 trips on 51 routes.</li>
+      <li>An accessible stop search that works out the direction and finds the direct buses.</li>
+      <li>TypeScript and Vite on the front end, a Python data pipeline behind it.</li>
+    </ul>
+    <h2 class="meta">Validation</h2>
+    <p>One bug in a compass convention flips the whole answer, so the sun-position maths is tested against the pvlib reference library.</p>
+    <h2 class="meta">Findings</h2>
+    <p>In winter the sunny side of the bus is lit for 48% of the ride; the recommended seats for 10%.</p>
+    <h2 class="meta">Limits</h2>
+    <p>It assumes open, clear sky (no buildings, trees or clouds), one generic bus layout, and scheduled rather than real-time times.</p>
+    <p class="case__links"><a href="https://hardikpuri16.github.io/grt-sun-seat/">Open the app</a> <a href="https://github.com/hardikpuri16/grt-sun-seat">Code on GitHub</a></p>
+  </dialog>
+</body>
+</html>
