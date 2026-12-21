@@ -4,7 +4,7 @@ Plain HTML/CSS, hosted free on GitHub Pages at https://hardikpuri16.github.io
 
 ## Edit
 - All content is in `index.html`. Search for `EDIT:` comments and replace every `[bracketed]` placeholder.
-- Put your résumé at `resume.pdf`, then uncomment the two Résumé links in `index.html`.
+- To update the résumé, replace `resume.pdf`; both Résumé links point to it.
 - Styling is in `style.css` (colours and fonts are the variables at the top); small interactions are in `script.js`.
 
 ## Preview locally
