@@ -13,17 +13,21 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Hardik Puri","jobTitle":"Data Scientist","url":"https://hardikpuri16.github.io","address":{"@type":"PostalAddress","addressLocality":"Waterloo","addressRegion":"ON","addressCountry":"CA"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Waterloo"},"knowsAbout":["Python","SQL","Experiment design","Causal inference","Credit risk","IFRS 9 and CECL","Market surveillance","Event studies","LightGBM","Power BI"],"sameAs":["https://github.com/hardikpuri16","https://www.linkedin.com/in/hardik-puri-1574b2281/"]}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="lenis.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="effects.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"><span></span><span></span></div>
-  <div class="trail" aria-hidden="true"><span></span><span></span></div>
   <div class="noise" aria-hidden="true"></div>
 
   <header class="nav">
@@ -44,25 +48,26 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top" tabindex="-1" aria-labelledby="hero-title">
+      <div class="threads" aria-hidden="true"></div>
       <div class="container hero__inner">
-        <h1 id="hero-title" class="hero__title">I turn <span class="grad">messy data</span> into decisions people can act on.</h1>
+        <h1 id="hero-title" class="hero__title">I turn <span class="decrypt">messy data</span> into decisions people can act on</h1>
         <p class="hero__lead">I’m at my best when I’m so in tune with a pursuit that my identity bleeds into my effort, and my effort builds my identity. Music production and cooking shape how I work as much as the job does. I’m drawn to both novelty and mastery, which often pull in opposite directions. I let each feed the other: new ideas keep the deep work fresh, and depth lets me do something with them. What I learn in one field carries over to everything else I do and care about.</p>
         <div class="hero__actions">
           <a class="btn btn--accent" href="#work">See my work <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/hardik-puri-1574b2281/">LinkedIn</a>
           <a class="btn btn--ghost" href="resume.pdf">Résumé</a>
         </div>
       </div>
-      <a class="hero__scroll" href="#work" aria-label="Scroll to work">Scroll</a>
+      <button class="motion-btn" type="button" aria-pressed="false" aria-label="Pause background animation" hidden>
+        <svg class="i i--pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="i i--play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>
+      </button>
     </section>
 
     <!-- 01 WORK -->
     <section class="section" id="work" tabindex="-1" aria-labelledby="work-h">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker"><span>01</span> / Selected work</p>
-          <h2 id="work-h">Projects that grew out of my <span class="grad">own interests</span>.</h2>
-          <p class="section__lead">A credit-risk model, a surveillance model, a market event study and a transit app. Each write-up states what the work can and can’t claim, and all four are on GitHub.</p>
+          <h2 id="work-h">Projects that grew out of my own <span class="decrypt">interests</span></h2>
         </header>
 
         <div class="projects">
@@ -72,7 +77,7 @@
               <img class="chart" src="images/mortgage.svg" alt="Bar chart: lifetime (CECL) loss by IFRS 9 stage. Stage 1 rises from $3.1m to $9.1m under the Fed severely adverse scenario" width="1200" height="900" loading="lazy" onerror="this.remove()">
             </div>
             <div class="project__body">
-              <p class="meta"><span class="dot"></span>Credit risk · 2026</p>
+              <p class="meta">Credit risk, 2026</p>
               <h3>Mortgage losses under a Fed stress test</h3>
               <p class="project__tagline">Lifetime loss more than doubles, and delinquency has a memory.</p>
               <p>A macro-conditioned roll-rate model of 300,000 Freddie Mac mortgages, built from the raw loan files through to IFRS 9 and CECL expected credit loss under the Federal Reserve’s 2026 scenarios.</p>
@@ -92,7 +97,7 @@
               <img class="chart" src="images/spoofing.svg" alt="Bar chart: at the alert level catching half the easy episodes, LightGBM catches 37% of medium and 25% of hard; rules catch none; Isolation Forest 10%" width="1200" height="900" loading="lazy" onerror="this.remove()">
             </div>
             <div class="project__body">
-              <p class="meta"><span class="dot"></span>Market surveillance · 2026</p>
+              <p class="meta">Market surveillance, 2026</p>
               <h3>Detecting spoofing in Nasdaq order book data</h3>
               <p class="project__tagline">Rules catch the blatant cases; only the supervised model catches subtle ones.</p>
               <p>Public data has no labelled spoofing, so I rebuilt the order book from raw Nasdaq ITCH messages, injected 1,000 calibrated spoofing episodes and compared threshold rules, Isolation Forest and LightGBM.</p>
@@ -112,7 +117,7 @@
               <img class="chart" src="images/event-study.svg" alt="Line chart: cumulative abnormal return after conduct news, forced CEO exits and unplanned CEO exits, all drifting to about −1% by day 20" width="1200" height="900" loading="lazy" onerror="this.remove()">
             </div>
             <div class="project__body">
-              <p class="meta"><span class="dot"></span>Finance research · 2026</p>
+              <p class="meta">Finance research, 2026</p>
               <h3>Does leader conduct news move stock prices?</h3>
               <p class="project__tagline">Not in clean cases.</p>
               <p>A pre-registered, blind-coded event study of S&amp;P 500 firms from 2005 to 2025. In the 33 cleanest of 113 hand-collected first reports, the three-day abnormal return is −0.62% (p = 0.169), too small to tell from zero.</p>
@@ -132,7 +137,7 @@
               <img class="chart" src="images/grt-sun-seat.svg" alt="Seat map of a bus in winter: front single seats are in direct sun for about 37% of the ride, rear aisle seats for about 7–10%" width="1200" height="900" loading="lazy" onerror="this.remove()">
             </div>
             <div class="project__body">
-              <p class="meta"><span class="dot"></span>Geospatial · Web app · 2026</p>
+              <p class="meta">Geospatial web app, 2026</p>
               <h3>GRT Sun Seat</h3>
               <p class="project__tagline">Which bus seat stays out of the sun?</p>
               <p>A seat-level sun model of every Grand River Transit weekday trip. Pick where you board and get off, and the app draws a heat map of the bus with a one-line answer, like “Sit right side, window, rows 7–10”.</p>
@@ -153,9 +158,7 @@
     <section class="section" id="experience" tabindex="-1" aria-labelledby="exp-h">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker"><span>02</span> / Where I’ve worked</p>
-          <h2 id="exp-h">Work experience.</h2>
-          <p class="section__lead">Co-op terms and part-time roles, newest first.</p>
+          <h2 id="exp-h">Work <span class="decrypt">experience</span></h2>
         </header>
         <ol class="timeline">
           <li class="role reveal">
@@ -234,7 +237,7 @@
             </div>
             <p class="role__title">Bachelor’s, Computational Mathematics &amp; Statistics (co-op)</p>
             <h4 class="meta courses__h">Relevant coursework</h4>
-            <ul class="courses"><li><span class="mono">STAT 330</span> Mathematical Statistics</li><li><span class="mono">STAT 331</span> Applied Linear Models</li><li><span class="mono">STAT 333</span> Stochastic Processes 1</li><li><span class="mono">STAT 341</span> Computational Statistics and Data Analysis</li><li><span class="mono">MATH 235</span> Linear Algebra 2</li><li><span class="mono">MATH 239</span> Introduction to Combinatorics</li><li><span class="mono">CO 250</span> Introduction to Optimization</li><li><span class="mono">ECON 206</span> Money and Banking 1</li></ul>
+            <ul class="courses"><li><span>STAT 330</span> Mathematical Statistics</li><li><span>STAT 331</span> Applied Linear Models</li><li><span>STAT 333</span> Stochastic Processes 1</li><li><span>STAT 341</span> Computational Statistics and Data Analysis</li><li><span>MATH 235</span> Linear Algebra 2</li><li><span>MATH 239</span> Introduction to Combinatorics</li><li><span>CO 250</span> Introduction to Optimization</li><li><span>ECON 206</span> Money and Banking 1</li></ul>
           </li>
         </ol>
       </div>
@@ -244,14 +247,12 @@
     <section class="section" id="about" tabindex="-1" aria-labelledby="about-h">
       <div class="container about">
         <header class="section__head reveal">
-          <p class="kicker"><span>03</span> / How I work</p>
-          <h2 id="about-h">How I approach data.</h2>
-          <p class="section__lead">My best modelling problems have come from a restaurant kitchen, a Waterloo bus and a CEO headline. I like questions where the answer has to hold up when someone checks it, which is why I keep ending up near risk: forecasting the bad tail, testing whether an effect is real, and finding the records that shouldn’t be there.</p>
+          <h2 id="about-h">How I approach <span class="decrypt">data</span></h2>
         </header>
         <ul class="principles">
-          <li class="card reveal"><span class="card__n">1</span><h3>Accuracy before speed</h3><p>A naive −10% stop rule looked sensible until simulation showed it would fire on noise alone 23% of the time. I calibrate the rule before anyone acts on it.</p></li>
-          <li class="card reveal"><span class="card__n">2</span><h3>Explain the number</h3><p>A model is only useful if someone can act on it. GRT Sun Seat ends in one line, “Sit right side, window, rows 7–10”, and my ministry reports were written for people who don’t read SQL.</p></li>
-          <li class="card reveal"><span class="card__n">3</span><h3>Assume the data is wrong until checked</h3><p>21% of a provincial database turned out to be duplicates. I audit my own work the same way, and have caught mislabelled test arms and corrected my own over-claim.</p></li>
+          <li class="card reveal"><h3>Accuracy before speed</h3><p>A naive −10% stop rule looked sensible until simulation showed it would fire on noise alone 23% of the time. I calibrate the rule before anyone acts on it.</p></li>
+          <li class="card reveal"><h3>Explain the number</h3><p>A model is only useful if someone can act on it. GRT Sun Seat ends in one line, “Sit right side, window, rows 7–10”, and my ministry reports were written for people who don’t read SQL.</p></li>
+          <li class="card reveal"><h3>Assume the data is wrong until checked</h3><p>21% of a provincial database turned out to be duplicates. I audit my own work the same way, and have caught mislabelled test arms and corrected my own over-claim.</p></li>
         </ul>
         <p class="about__interests reveal">Outside work: music production, cooking and chess.</p>
       </div>
@@ -261,9 +262,7 @@
     <section class="section" id="toolbox" tabindex="-1" aria-labelledby="tools-h">
       <div class="container">
         <header class="section__head reveal">
-          <p class="kicker"><span>04</span> / Toolbox</p>
-          <h2 id="tools-h">What I use to get it done.</h2>
-          <p class="section__lead">Tools and methods I’ve used in real work.</p>
+          <h2 id="tools-h">What I use to get it <span class="decrypt">done</span></h2>
         </header>
         <div class="toolbox">
           <div class="card reveal"><h3 class="meta">Languages &amp; querying</h3><ul class="tags"><li>Python</li><li>SQL</li><li>C</li><li>Bash</li><li>TypeScript</li><li>VBA</li></ul></div>
@@ -280,16 +279,14 @@
     <section class="section" id="contact" tabindex="-1" aria-labelledby="contact-h">
       <div class="container">
         <div class="contact reveal">
-          <p class="kicker"><span>05</span> / Contact</p>
-          <h2 id="contact-h">Get in <span class="grad">touch</span>.</h2>
-          <p class="section__lead">I’m looking for data and risk analyst roles. I’m based in Waterloo, Ontario, and email is the fastest way to reach me.</p>
+          <h2 id="contact-h">Get in touch</h2>
           <div class="contact__actions">
             <a class="btn btn--light" href="mailto:h3puri@uwaterloo.ca"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg> Email me</a>
             <span class="copy">
               <button class="btn btn--ghost copy__btn" type="button" command="--copy" commandfor="email" aria-label="Copy email address">
                 <svg class="i i--copy" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg>
                 <svg class="i i--done" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
-                <span id="email" class="mono">h3puri@uwaterloo.ca</span>
+                <span id="email">h3puri@uwaterloo.ca</span>
               </button>
               <span class="copy__tip" role="status"></span>
             </span>
@@ -312,9 +309,9 @@
   </footer>
 
   <!-- CASE STUDIES: one dialog per project card, matched by id -->
-  <dialog id="case-1" class="case" closedby="any" aria-labelledby="case-1-h" style="--tone: var(--a1)">
+  <dialog id="case-1" class="case" data-lenis-prevent closedby="any" aria-labelledby="case-1-h" style="--tone: var(--a1)">
     <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
-    <p class="meta"><span class="dot"></span>Credit risk · 2026</p>
+    <p class="meta">Credit risk, 2026</p>
     <h1 id="case-1-h">Mortgage losses under a Fed stress test</h1>
     <p class="project__tagline">Lifetime loss more than doubles, and delinquency has a memory.</p>
     <dl class="facts facts--boxed">
@@ -342,9 +339,9 @@
     <p class="case__links"><a href="https://github.com/hardikpuri16/mortgage-roll-rate-ecl/blob/main/paper/paper.pdf">Read the paper (PDF)</a> <a href="https://github.com/hardikpuri16/mortgage-roll-rate-ecl">Code on GitHub</a></p>
   </dialog>
 
-  <dialog id="case-2" class="case" closedby="any" aria-labelledby="case-2-h" style="--tone: var(--a2)">
+  <dialog id="case-2" class="case" data-lenis-prevent closedby="any" aria-labelledby="case-2-h" style="--tone: var(--a2)">
     <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
-    <p class="meta"><span class="dot"></span>Market surveillance · 2026</p>
+    <p class="meta">Market surveillance, 2026</p>
     <h1 id="case-2-h">Detecting spoofing in Nasdaq order book data</h1>
     <p class="project__tagline">Rules catch the blatant cases; only the supervised model catches subtle ones.</p>
     <dl class="facts facts--boxed">
@@ -371,9 +368,9 @@
     <p class="case__links"><a href="https://github.com/hardikpuri16/spoofing-detection/blob/main/docs/methods.md">Methods note</a> <a href="https://github.com/hardikpuri16/spoofing-detection">Code on GitHub</a></p>
   </dialog>
 
-  <dialog id="case-3" class="case" closedby="any" aria-labelledby="case-3-h" style="--tone: var(--a3)">
+  <dialog id="case-3" class="case" data-lenis-prevent closedby="any" aria-labelledby="case-3-h" style="--tone: var(--a3)">
     <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
-    <p class="meta"><span class="dot"></span>Finance research · 2026</p>
+    <p class="meta">Finance research, 2026</p>
     <h1 id="case-3-h">Does leader conduct news move stock prices?</h1>
     <p class="project__tagline">Not in clean cases.</p>
     <dl class="facts facts--boxed">
@@ -401,9 +398,9 @@
     <p class="case__links"><a href="https://github.com/hardikpuri16/leader-conduct-event-study/blob/main/paper/paper.pdf">Read the paper (PDF)</a> <a href="https://github.com/hardikpuri16/leader-conduct-event-study">Code on GitHub</a></p>
   </dialog>
 
-  <dialog id="case-4" class="case" closedby="any" aria-labelledby="case-4-h" style="--tone: var(--a1)">
+  <dialog id="case-4" class="case" data-lenis-prevent closedby="any" aria-labelledby="case-4-h" style="--tone: var(--a1)">
     <form method="dialog"><button class="case__close" aria-label="Close case study" autofocus>×</button></form>
-    <p class="meta"><span class="dot"></span>Geospatial · Web app · 2026</p>
+    <p class="meta">Geospatial web app, 2026</p>
     <h1 id="case-4-h">GRT Sun Seat</h1>
     <p class="project__tagline">Which bus seat stays out of the sun?</p>
     <dl class="facts facts--boxed">

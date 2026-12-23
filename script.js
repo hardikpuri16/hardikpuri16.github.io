@@ -1,31 +1,7 @@
 // Small enhancements. The page works fully without this file.
 
-// Cursor trail across the whole page: decoration only, for mouse users on wide screens without reduced motion.
-// The layer is fixed to the viewport, so viewport coordinates need no layout reads and it stays put while scrolling.
-const trail = document.querySelector('.trail');
-if (trail && matchMedia('(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) {
-  const blobs = [...trail.children].map((el, i) => ({ el, x: 0, y: 0, ease: [0.14, 0.07][i] }));
-  let target = null, frame = 0;
-  const tick = () => {
-    let moving = false;
-    for (const b of blobs) {
-      b.x += (target.x - b.x) * b.ease;
-      b.y += (target.y - b.y) * b.ease;
-      if (Math.abs(target.x - b.x) + Math.abs(target.y - b.y) > 0.5) moving = true;
-      b.el.style.transform = `translate3d(${b.x - b.el.offsetWidth / 2}px, ${b.y - b.el.offsetHeight / 2}px, 0)`;
-    }
-    frame = moving ? requestAnimationFrame(tick) : 0; // stop the loop once the glows settle
-  };
-  document.addEventListener('pointermove', (e) => {
-    const first = !target;
-    target = { x: e.clientX, y: e.clientY };
-    if (first) blobs.forEach((b) => { b.x = target.x; b.y = target.y; }); // start under the cursor, not the corner
-    trail.classList.add('is-active');
-    if (!frame) frame = requestAnimationFrame(tick);
-  });
-  // relatedTarget is null when the pointer leaves the window
-  document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) trail.classList.remove('is-active'); });
-}
+// Smooth wheel scrolling and anchor links. Touch stays native, and Lenis turns smoothing off for reduced motion.
+if (window.Lenis) new Lenis({ autoRaf: true, anchors: true });
 
 // Copy email button.
 const timers = new WeakMap();
