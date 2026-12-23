@@ -313,6 +313,52 @@ if (!calm) {
   });
 }
 
+// ---------- Hero words: letters get knocked loose, scramble, and tidy themselves up ----------
+(function messy() {
+  const big = document.querySelector('.hero__big');
+  if (!big || calm) return;
+  const pool = 'acdeknosuvxz0235689%#$?&';
+  const pick = (spread) => (Math.random() - 0.5) * 2 * spread;
+  function knock(letter, hold) {
+    if (letter.busy) return;
+    letter.busy = true;
+    const { el, ch } = letter;
+    const scramble = () => { el.textContent = pool[Math.floor(Math.random() * pool.length)]; };
+    el.classList.add('is-loose');
+    el.style.translate = `${pick(0.06)}em ${pick(0.14)}em`;
+    el.style.rotate = `${pick(16)}deg`;
+    scramble();
+    const timer = setInterval(scramble, 60);
+    setTimeout(() => {
+      clearInterval(timer);
+      el.textContent = ch;
+      el.classList.remove('is-loose');
+      el.style.translate = el.style.rotate = '';
+      setTimeout(() => { letter.busy = false; }, 250);
+    }, hold);
+  }
+  document.fonts.ready.then(() => {
+    const heading = big.closest('h1'), letters = [];
+    heading.setAttribute('aria-label', heading.textContent.trim()); // screen readers get the sentence, not the letters
+    for (const word of big.children) {
+      const text = word.firstChild, size = parseFloat(getComputedStyle(word).fontSize), range = document.createRange();
+      const lefts = [...text.data].map((_, i) => { range.setStart(text, i); range.setEnd(text, i + 1); return range.getBoundingClientRect(); });
+      const cells = [...text.data].map((ch, i) => {
+        const el = document.createElement('span');
+        el.className = 'hero__letter'; el.textContent = ch;
+        // the spacing the font gave this pair, in em so it follows every resize
+        el.style.width = `${((lefts[i + 1]?.left ?? lefts[i].right) - lefts[i].left) / size}em`;
+        const letter = { el, ch };
+        el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') knock(letter, 420); });
+        letters.push(letter);
+        return el;
+      });
+      word.replaceChildren(...cells);
+    }
+    setTimeout(() => letters.forEach((l, i) => knock(l, 500 + i * 110)), 600);
+  });
+})();
+
 // ---------- CountUp: project numbers run up once, the first time they are seen ----------
 if (!calm) {
   const number = /\d[\d,]*(?:\.\d+)?/g;
