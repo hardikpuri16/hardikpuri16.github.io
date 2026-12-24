@@ -115,6 +115,10 @@ img { display: block; max-width: 100%; height: auto; }
 .hero__title > span { text-box: trim-both cap alphabetic; }
 /* "messy data" runs edge to edge: 0.184 is the font size that makes it exactly one line wide */
 .hero__big { --line: calc(100cqi - 2 * var(--gutter)); color: var(--a1); font-size: min(var(--line) * 0.184, 48svh); line-height: 0.9; letter-spacing: -0.03em; white-space: nowrap; }
+.hero__title > * { grid-column: 1; }
+.hero__start { grid-row: 1; }
+.hero__big { grid-row: 2; }
+.hero__end { grid-row: 3; }
 .hero__end { justify-self: end; max-width: 11em; margin-top: 0.8em; text-align: right; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 /* tall screens: one word per line, each as wide as the page */
@@ -125,8 +129,58 @@ img { display: block; max-width: 100%; height: auto; }
   .hero__big > :last-child { --fit: 0.472; }
 }
 /* effects.js splits the big words into letters that get knocked loose and settle again */
-.hero__letter { display: inline-block; transition: translate 0.7s var(--ease), rotate 0.7s var(--ease), color 0.3s; }
+.hero__letter { display: inline-block; position: relative; transition: translate 0.7s var(--ease), rotate 0.7s var(--ease), color 0.3s, opacity 0.3s; }
 .hero__letter.is-loose { color: var(--a2); text-align: center; transition-duration: 0.18s; }
+.hero__letter.is-gone { opacity: 0; }
+/* the food version of the headline, added by effects.js when the dish is clicked */
+.hero__big--food { align-self: center; font-size: calc(var(--line) * 0.107); }
+.hero__end { transition: opacity 0.3s 0.28s, translate 0.6s var(--ease) 0.28s; }
+.hero__end--food { max-width: 8em; }
+.hero__title:not(.is-food) .hero__end--food, .hero__title.is-food .hero__end:not(.hero__end--food) { opacity: 0; translate: 0 12px; transition: opacity 0.25s; }
+.hero__food { position: absolute; left: 50%; top: 50%; width: 0.62em; height: 0.62em; translate: -50% -50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-aspect-ratio: 1) {
+  .hero__big--food > :first-child { --fit: 0.26; }
+  .hero__big--food > :last-child { --fit: 0.184; }
+}
+
+/* the dish: a small plate that grows when you reach for it */
+/* effects.js reads --grow, --lean (which side it grows towards) and --steam (height at rest, px) */
+.dish { --size: 56px; --grow: 2.2; --lean: 0; --steam: 56; position: absolute; z-index: 1; left: 56%; bottom: 28px; width: var(--size); height: var(--size); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); font-family: var(--font); text-align: left; }
+.dish__lift, .dish img { display: block; transition: scale 0.5s var(--ease), rotate 0.5s var(--ease); }
+.dish__lift { transform-origin: 50% 100%; }
+/* the cream ring stands in for a plate, so a dark pan still shows on the dark page */
+.dish img, .plate__dish img { padding: 3%; border-radius: 50%; background: var(--ink); }
+.dish img { width: 100%; }
+.dish__text { position: absolute; left: calc(100% + 48px); top: 50%; translate: 0 -100%; font-size: var(--t-s); line-height: 1.4; white-space: nowrap; color: var(--a2); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.dish__text strong { display: block; color: var(--ink); font-size: var(--t-m); }
+.dish:is(:hover, :focus-visible) .dish__lift, .is-cooking .dish__lift { scale: var(--grow); }
+.dish:is(:hover, :focus-visible) img, .is-cooking .dish img { rotate: -25deg; }
+.dish:is(:hover, :focus-visible) .dish__text { opacity: 1; }
+/* no hover to reveal the label: keep it on show */
+@media (hover: none), (max-aspect-ratio: 1) {
+  .dish { --grow: 1.5; }
+  .dish__text { left: calc(100% + 24px); translate: 0 -50%; opacity: 1; }
+}
+@media (max-aspect-ratio: 1) {
+  .hero__inner { gap: 116px; }
+  .dish { --lean: -1; --steam: 40; left: auto; right: var(--gutter); bottom: 92px; }
+  .dish__lift { transform-origin: 100% 100%; }
+  .dish__text { left: auto; right: calc(100% + 16px); text-align: right; }
+  .dish:is(:hover, :focus-visible) .dish__text { translate: -28px -50%; }
+}
+/* phones held sideways: clear of the headline's last line */
+@media (min-aspect-ratio: 1) and (max-height: 500px) { .dish { left: 44%; } }
+/* short phone screens: beside the end of the headline, so the buttons stay in view */
+@media (max-aspect-ratio: 1) and (max-height: 760px) {
+  .hero__inner { gap: 40px; }
+  .dish { --size: 48px; --grow: 1.15; --lean: 1; --steam: 24; left: var(--gutter); right: auto; bottom: 108px; }
+  .dish__lift { transform-origin: 0 100%; }
+  .dish__text, .dish:is(:hover, :focus-visible) .dish__text { left: 0; right: auto; top: calc(100% + 4px); translate: none; }
+  .dish__text strong { display: none; }
+}
+.is-cooking .dish .dish__text { opacity: 0; }
+.is-served .dish { opacity: 0; }
+.steam { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
   .hero__inner > * { animation: rise 0.8s var(--ease) both; }
@@ -170,7 +224,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---------- case study dialog ---------- */
 .case { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: clamp(24px, 5vw, 48px); border: 1px solid var(--line-2); border-radius: 24px; background: var(--bg-2); color: var(--ink); }
-.case:modal { overscroll-behavior: contain; }
+.case:modal, .plate:modal { overscroll-behavior: contain; }
 .case::backdrop { background: var(--scrim); backdrop-filter: blur(6px); overflow: hidden; overscroll-behavior: contain; }
 .case[open] { display: grid; gap: 16px; align-content: start; }
 .case h1 { font-size: clamp(2rem, 5vw, 3rem); }
@@ -189,6 +243,44 @@ img { display: block; max-width: 100%; height: auto; }
   @keyframes fade { from { opacity: 0; } }
   .case[open] { animation: pop 0.35s var(--ease); }
   .case[open]::backdrop { animation: fade 0.25s ease; }
+}
+
+/* ---------- dish page: a photo labelled like a chart ---------- */
+.plate { width: 100%; max-width: none; height: 100%; max-height: none; padding: clamp(20px, 4vw, 40px); border: 0; background: var(--bg-2); color: var(--ink); }
+.plate::backdrop { background: none; overflow: hidden; overscroll-behavior: contain; }
+.plate[open] { display: grid; gap: 24px; align-content: safe center; }
+.plate__head, .plate__stage, .plate__next { width: 100%; max-width: min(1000px, (100dvh - 280px) * 1.786); margin-inline: auto; }
+.plate h1 { margin-top: 8px; font-size: clamp(2rem, 5vw, 3rem); }
+.plate__stage { position: relative; aspect-ratio: 1000 / 560; }
+.plate__dish { position: absolute; left: 26%; top: 7.1%; width: 48%; aspect-ratio: 1; }
+.plate__dish img { width: 100%; height: 100%; }
+.plate__dot { position: absolute; width: 12px; height: 12px; translate: -50% -50%; border: 2px solid var(--a2); border-radius: 50%; background: var(--bg); color: transparent; font-size: 0; }
+.plate__lines { position: absolute; inset: 0; fill: none; stroke: var(--a2); stroke-width: 2; }
+.plate__notes li { position: absolute; width: 21%; translate: 0 -12px; color: var(--ink-3); font-size: var(--t-s); }
+.plate__notes li[style*="right"] { text-align: right; }
+.plate__notes strong { display: block; color: var(--ink); font-size: var(--t-l); line-height: 1.35; }
+.plate__next { color: var(--ink-2); }
+.plate__next strong { color: var(--a2); }
+@media (max-width: 860px) {
+  .plate__head, .plate__stage, .plate__next { max-width: 520px; }
+  .plate__head { padding-right: 48px; } /* room for the close button */
+  .plate__stage { display: grid; gap: 24px; aspect-ratio: auto; }
+  .plate__dish { position: relative; left: 0; top: 0; width: min(100%, 44dvh); margin-inline: auto; }
+  .plate__lines { display: none; }
+  .plate__dot, .plate__notes li::before { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--a2); border-radius: 50%; background: var(--bg); color: var(--ink); font-size: var(--t-s); font-weight: 700; line-height: 1; }
+  .plate__notes { display: grid; gap: 16px; counter-reset: note; }
+  .plate__notes li:nth-child(n) { position: relative; inset: auto !important; width: auto; min-height: 28px; padding-left: 44px; translate: none; text-align: left; counter-increment: note; }
+  .plate__notes li::before { content: counter(note); position: absolute; left: 0; top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  .plate[open] :is(.plate__head, .plate__next, .plate__dot, .plate__notes li) { animation: fade 0.45s ease 0.7s backwards; }
+  .plate[open] .plate__lines path { stroke-dasharray: 1; animation: draw 0.45s ease-out 0.85s backwards; }
+  .plate[open] .plate__notes li { animation-delay: 1.15s; }
+  .plate[open] .plate__lines path:nth-child(2) { animation-delay: 1.1s; }
+  .plate[open] .plate__notes li:nth-child(2) { animation-delay: 1.4s; }
+  .plate[open] .plate__lines path:nth-child(3) { animation-delay: 1.35s; }
+  .plate[open] .plate__notes li:nth-child(3) { animation-delay: 1.65s; }
 }
 
 /* ---------- experience timeline ---------- */

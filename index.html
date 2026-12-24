@@ -56,6 +56,11 @@
           <a class="btn btn--ghost" href="resume.pdf">Résumé</a>
         </div>
       </div>
+      <!-- New dish: replace images/dish.webp (1040px square) and dish-small.webp (256px), the name here, and the #dish page below -->
+      <button class="dish" type="button" command="show-modal" commandfor="dish">
+        <span class="dish__lift"><img src="images/dish-small.webp" width="56" height="56" alt=""></span>
+        <span class="dish__text"><strong>Rosé tagliatelle with meatballs</strong> <span>See how it went</span></span>
+      </button>
       <button class="motion-btn" type="button" aria-pressed="false" aria-label="Pause background animation" hidden>
         <svg class="i i--pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
         <svg class="i i--play" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>
@@ -306,6 +311,30 @@
       <p>Hand-built with HTML and CSS, hosted on GitHub Pages.</p>
     </div>
   </footer>
+
+  <!-- DISH: opened by the plate on the first page. Line ends, dots and notes are placed to suit the photo. -->
+  <dialog id="dish" class="plate" data-lenis-prevent aria-labelledby="dish-h">
+    <form method="dialog"><button class="case__close" aria-label="Close dish" autofocus>×</button></form>
+    <div class="plate__head">
+      <p class="meta">I turn random ingredients into food people devour</p>
+      <h1 id="dish-h">Rosé tagliatelle with meatballs</h1>
+    </div>
+    <div class="plate__stage">
+      <div class="plate__dish">
+        <img src="images/dish.webp" width="480" height="480" loading="lazy" alt="Tagliatelle and meatballs in a bright orange rosé sauce, topped with black pepper and herbs">
+        <span class="plate__dot" aria-hidden="true" style="left: 82.1%; top: 36%">1</span>
+        <span class="plate__dot" aria-hidden="true" style="left: 63%; top: 88.4%">2</span>
+        <span class="plate__dot" aria-hidden="true" style="left: 26.9%; top: 42.1%">3</span>
+      </div>
+      <svg class="plate__lines" viewBox="0 0 1000 560" aria-hidden="true"><path pathLength="1" d="M654 213 720 140H775"/><path pathLength="1" d="M562 464 640 500H775"/><path pathLength="1" d="M389 242 300 170H225"/></svg>
+      <ol class="plate__notes">
+        <li style="left: 79%; top: 25%"><strong>What worked</strong> Amazing Maillard reaction on the meatballs</li>
+        <li style="left: 79%; top: 89.3%"><strong>Rosé sauce</strong></li>
+        <li style="right: 79%; top: 30.4%"><strong>Tagliatelle</strong></li>
+      </ol>
+    </div>
+    <p class="plate__next"><strong>Next time:</strong> a little bit more salt.</p>
+  </dialog>
 
   <!-- CASE STUDIES: one dialog per project card, matched by id -->
   <dialog id="case-1" class="case" data-lenis-prevent closedby="any" aria-labelledby="case-1-h" style="--tone: var(--a1)">

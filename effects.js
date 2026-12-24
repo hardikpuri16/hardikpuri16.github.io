@@ -313,50 +313,222 @@ if (!calm) {
   });
 }
 
+// Splits a word into letters that can move alone without shifting the others.
+function splitWord(word) {
+  const text = word.firstChild, size = parseFloat(getComputedStyle(word).fontSize), range = document.createRange();
+  const rects = [...text.data].map((_, i) => { range.setStart(text, i); range.setEnd(text, i + 1); return range.getBoundingClientRect(); });
+  const letters = [...text.data].map((ch, i) => {
+    const el = document.createElement('span');
+    el.className = 'hero__letter'; el.textContent = ch;
+    // the spacing the font gave this pair, in em so it follows every resize
+    el.style.width = `${((rects[i + 1]?.left ?? rects[i].right) - rects[i].left) / size}em`;
+    return { el, ch };
+  });
+  word.replaceChildren(...letters.map((l) => l.el));
+  return letters;
+}
+
 // ---------- Hero words: letters get knocked loose, scramble, and tidy themselves up ----------
-(function messy() {
+const heroWords = (function messy() {
   const big = document.querySelector('.hero__big');
-  if (!big || calm) return;
+  const letters = [];
+  if (!big || calm) return { letters };
   const pool = 'acdeknosuvxz0235689%#$?&';
   const pick = (spread) => (Math.random() - 0.5) * 2 * spread;
-  function knock(letter, hold) {
-    if (letter.busy) return;
-    letter.busy = true;
-    const { el, ch } = letter;
-    const scramble = () => { el.textContent = pool[Math.floor(Math.random() * pool.length)]; };
+  function loosen({ el }) {
     el.classList.add('is-loose');
     el.style.translate = `${pick(0.06)}em ${pick(0.14)}em`;
     el.style.rotate = `${pick(16)}deg`;
+  }
+  function settle({ el, ch }) {
+    el.textContent = ch;
+    el.classList.remove('is-loose', 'is-gone');
+    el.style.translate = el.style.rotate = '';
+  }
+  function knock(letter, hold) {
+    if (letter.busy) return;
+    letter.busy = true;
+    const { el } = letter;
+    const scramble = () => { el.textContent = pool[Math.floor(Math.random() * pool.length)]; };
+    loosen(letter);
     scramble();
     const timer = setInterval(scramble, 60);
-    setTimeout(() => {
+    const end = setTimeout(() => {
       clearInterval(timer);
-      el.textContent = ch;
-      el.classList.remove('is-loose');
-      el.style.translate = el.style.rotate = '';
+      settle(letter);
       setTimeout(() => { letter.busy = false; }, 250);
     }, hold);
+    letter.stop = () => { clearInterval(timer); clearTimeout(end); };
   }
   document.fonts.ready.then(() => {
-    const heading = big.closest('h1'), letters = [];
+    const heading = big.closest('h1');
     heading.setAttribute('aria-label', heading.textContent.trim()); // screen readers get the sentence, not the letters
     for (const word of big.children) {
-      const text = word.firstChild, size = parseFloat(getComputedStyle(word).fontSize), range = document.createRange();
-      const lefts = [...text.data].map((_, i) => { range.setStart(text, i); range.setEnd(text, i + 1); return range.getBoundingClientRect(); });
-      const cells = [...text.data].map((ch, i) => {
-        const el = document.createElement('span');
-        el.className = 'hero__letter'; el.textContent = ch;
-        // the spacing the font gave this pair, in em so it follows every resize
-        el.style.width = `${((lefts[i + 1]?.left ?? lefts[i].right) - lefts[i].left) / size}em`;
-        const letter = { el, ch };
-        el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') knock(letter, 420); });
+      for (const letter of splitWord(word)) {
+        letter.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') knock(letter, 420); });
         letters.push(letter);
-        return el;
-      });
-      word.replaceChildren(...cells);
+      }
     }
     setTimeout(() => letters.forEach((l, i) => knock(l, 500 + i * 110)), 600);
   });
+  return { letters, knock, loosen, settle };
+})();
+
+// ---------- Dish: steam from the plate rewrites the headline, then the plate opens ----------
+(function dish() {
+  const hero = document.querySelector('.hero'), button = document.querySelector('.dish'), pause = document.querySelector('.motion-btn');
+  const dialog = document.getElementById('dish'), title = document.getElementById('hero-title');
+  if (!button) return;
+  const { letters, knock, loosen, settle } = heroWords;
+  // Tabler Icons, MIT, see licenses/tabler-icons.txt
+  const foods = [
+    'M3 21s9.834 -3.489 12.684 -6.34a4.487 4.487 0 0 0 0 -6.344a4.483 4.483 0 0 0 -6.342 0c-2.86 2.861 -6.347 12.689 -6.347 12.689l.005 -.005M9 13l-1.5 -1.5M16 14l-2 -2M22 8s-1.14 -2 -3 -2c-1.406 0 -3 2 -3 2s1.14 2 3 2s3 -2 3 -2M16 2s-2 1.14 -2 3s2 3 2 3s2 -1.577 2 -3c0 -1.86 -2 -3 -2 -3', // carrot
+    'M19 14.083c0 4.154 -2.966 6.74 -7 6.917c-4.2 0 -7 -2.763 -7 -6.917c0 -5.538 3.5 -11.09 7 -11.083c3.5 .007 7 5.545 7 11.083', // egg
+    'M13 11c0 2.21 -2.239 4 -5 4s-5 -1.79 -5 -4a8 8 0 1 0 16 0a3 3 0 0 0 -6 0M16 8c0 -2 2 -4 4 -4', // pepper
+    'M17.536 3.393c3.905 3.906 3.905 10.237 0 14.143c-3.906 3.905 -10.237 3.905 -14.143 0l14.143 -14.143M5.868 15.06a6.5 6.5 0 0 0 9.193 -9.192M10.464 10.464l4.597 4.597M10.464 10.464v6.364M10.464 10.464h6.364', // lemon
+    'M16.69 7.44a6.973 6.973 0 0 0 -1.69 4.56c0 1.747 .64 3.345 1.699 4.571M2 9.504c7.715 8.647 14.75 10.265 20 2.498c-5.25 -7.761 -12.285 -6.142 -20 2.504M18 11v.01M11.5 10.5c-.667 1 -.667 2 0 3', // fish
+    'M20 11.1c0 -4.474 -3.582 -8.1 -8 -8.1s-8 3.626 -8 8.1a.9 .9 0 0 0 .9 .9h14.2a.9 .9 0 0 0 .9 -.9M10 12v7a2 2 0 1 0 4 0v-7', // mushroom
+    'M5 21c.5 -4.5 2.5 -8 7 -10M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0', // leaf
+    'M4.519 20.008l16.481 -.008v-3.5a2 2 0 1 1 0 -4v-3.5h-16.722M21 9l-9.385 -4.992c-2.512 .12 -4.758 1.42 -6.327 3.425c-1.423 1.82 -2.288 4.221 -2.288 6.854c0 2.117 .56 4.085 1.519 5.721M15 13v.01M8 13v.01M11 16v.01', // cheese
+    'M13.62 8.382l1.966 -1.967a2 2 0 1 1 3.414 -1.415a2 2 0 1 1 -1.413 3.414l-1.82 1.821M5.904 18.596c2.733 2.734 5.9 4 7.07 2.829c1.172 -1.172 -.094 -4.338 -2.828 -7.071c-2.733 -2.734 -5.9 -4 -7.07 -2.829c-1.172 1.172 .094 4.338 2.828 7.071M7.5 16l1 1M12.975 21.425c3.905 -3.906 4.855 -9.288 2.121 -12.021c-2.733 -2.734 -8.115 -1.784 -12.02 2.121', // meat
+    'M12 13v.01M10 16v.01M14 16v.01M7.5 8h9l-.281 -2.248a2 2 0 0 0 -1.985 -1.752h-4.468a2 2 0 0 0 -1.986 1.752l-.28 2.248M7.5 8l-1.612 9.671a2 2 0 0 0 1.973 2.329h8.278a2 2 0 0 0 1.973 -2.329l-1.612 -9.671', // salt
+    'M4 11.319c0 3.102 .444 5.319 2.222 7.978c1.351 1.797 3.156 2.247 5.08 .988c.426 -.268 .97 -.268 1.397 0c1.923 1.26 3.728 .809 5.079 -.988c1.778 -2.66 2.222 -4.876 2.222 -7.977c0 -2.661 -1.99 -5.32 -4.444 -5.32c-1.267 0 -2.41 .693 -3.22 1.44a.5 .5 0 0 1 -.672 0c-.809 -.746 -1.953 -1.44 -3.22 -1.44c-2.454 0 -4.444 2.66 -4.444 5.319M7 12c0 -1.47 .454 -2.34 1.5 -3M12 7c0 -1.2 .867 -4 3 -4', // apple
+    'M4 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M14 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M9 13c.366 -2 1.866 -3.873 4.5 -5.6M17 15c-1.333 -2.333 -2.333 -5.333 -1 -9M5 6c3.667 -2.667 7.333 -2.667 11 0c-3.667 2.667 -7.333 2.667 -11 0', // cherry
+  ];
+  const lift = button.querySelector('.dish__lift');
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return; // no drawing: the button still opens the dish
+  canvas.className = 'steam'; canvas.ariaHidden = 'true';
+  hero.append(canvas);
+
+  // No pause button (reduced motion, no WebGL) or paused: the steam stands still and the plate simply opens.
+  const still = () => pause.hidden || pause.getAttribute('aria-pressed') === 'true';
+  let w, h, x, base, size, grow, lean, rest; // where the plate sits
+  let near = 0, spread = 0, thin = 1, time = 2, last = 0, raf = 0, visible = true; // steam
+  let cooking = false, served = 0, timers = [], food, icon = 0;
+
+  function measure() {
+    w = hero.clientWidth; h = hero.clientHeight;
+    size = button.offsetWidth; x = button.offsetLeft + size / 2; base = button.offsetTop + size;
+    [grow, lean, rest] = ['--grow', '--lean', '--steam'].map((name) => Number(getComputedStyle(button).getPropertyValue(name)));
+    const scale = Math.min(devicePixelRatio || 1, 2, 1920 / Math.max(w, h));
+    canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.lineCap = 'round';
+    draw();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const mix = (a, b) => a + (b - a) * spread;
+    const cx = x + lean * size * (grow - 1) * near / 2;
+    const top = base - size * (1 + (grow - 1) * near) + 2, tall = mix(rest * (1 + near * 0.4), top);
+    const fade = ctx.createLinearGradient(0, top, 0, top - tall);
+    fade.addColorStop(0, 'rgb(242 204 143 / 0.85)'); fade.addColorStop(1, 'rgb(242 204 143 / 0)'); // --latte
+    ctx.strokeStyle = fade;
+    for (let i = -8; i <= 8; i++) {
+      const idle = Math.abs(i) < 2;
+      if (!idle && spread < 0.02) continue;
+      ctx.beginPath();
+      for (let k = 0; k <= 40; k++) {
+        const t = k / 40, y = t * tall;
+        ctx.lineTo(cx + mix(i * (10 + near * 10), i * (6 + w * 0.15 * t)) + Math.sin(y * mix(0.1, 0.02) - time * 1.7 + i * 1.4) * (1.5 + t * mix(5, 26)), top - y);
+      }
+      if (spread > 0.02) { ctx.globalAlpha = 0.07 * spread * thin; ctx.lineWidth = w * 0.06; ctx.stroke(); }
+      ctx.globalAlpha = (idle ? 1 : spread) * thin * mix(1, 0.75); ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function frame(now) {
+    raf = 0;
+    if (!visible || document.hidden || (still() && !cooking) || (dialog.open && now - served > 700)) { last = 0; return; }
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60, ease = (rate) => 1 - Math.exp(-dt * rate);
+    last = now; time += dt;
+    near += ((cooking || button.matches(':hover, :focus-visible') ? 1 : 0) - near) * ease(9);
+    spread += ((cooking ? 1 : 0) - spread) * ease(2.6);
+    thin += ((food?.settled ? 0.3 : 1) - thin) * ease(3);
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  const later = (ms, run) => timers.push(setTimeout(run, ms));
+  const showFood = ({ el }) => { el.innerHTML = `&nbsp;<svg class="hero__food" viewBox="0 0 24 24"><path d="${foods[icon = (icon + 5) % foods.length]}"/></svg>`; };
+  // Built on the first click, so the page's real heading never contains the joke.
+  function plateUp() {
+    const big = document.createElement('span'), end = document.createElement('span');
+    big.className = 'hero__big hero__big--food'; end.className = 'hero__end hero__end--food';
+    big.ariaHidden = end.ariaHidden = 'true';
+    big.innerHTML = '<span>random</span> <span>ingredients</span>'; end.textContent = 'into food people devour';
+    title.append(big, end);
+    food = { letters: [...big.children].flatMap(splitWord) };
+    food.letters.forEach(({ el }) => el.classList.add('is-gone'));
+    end.getBoundingClientRect(); // so the first swap fades like the others
+  }
+  function cook() {
+    cooking = true;
+    if (!food) plateUp();
+    food.settled = false;
+    hero.classList.add('is-cooking');
+    // the steam reaches the nearest letters first
+    const reach = ({ el }) => { const r = el.getBoundingClientRect(); return 380 + Math.abs(r.left + r.width / 2 - x) / w * 1100; };
+    const old = letters.map(reach), fresh = food.letters.map(reach);
+    letters.forEach((l, i) => {
+      l.stop?.(); l.busy = true; settle(l);
+      later(old[i], () => { showFood(l); loosen(l); });
+      later(old[i] + 170, () => showFood(l));
+      later(old[i] + 360, () => { l.el.classList.add('is-gone'); l.el.style.translate = '0 -0.4em'; });
+    });
+    food.letters.forEach((l, i) => {
+      later(fresh[i] + 330, () => { showFood(l); loosen(l); l.el.classList.remove('is-gone'); });
+      later(fresh[i] + 520, () => showFood(l));
+      later(fresh[i] + 750, () => settle(l));
+    });
+    later(1250, () => title.classList.add('is-food'));
+    later(1700, () => { food.settled = true; });
+    later(3500, serve);
+    wake();
+  }
+  function serve() {
+    timers.forEach(clearTimeout); timers = [];
+    const from = lift.getBoundingClientRect();
+    if (from.bottom < 0 || from.top > innerHeight) return reset(); // they scrolled on
+    served = performance.now();
+    dialog.showModal();
+    hero.classList.add('is-served');
+    const plate = dialog.querySelector('.plate__dish'), to = plate.getBoundingClientRect();
+    dialog.animate({ backgroundColor: ['transparent', getComputedStyle(dialog).backgroundColor] }, 600);
+    plate.animate({
+      transform: [`translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${from.width / to.width}) rotate(-25deg)`, 'none'],
+    }, { duration: 850, easing: 'cubic-bezier(0.6, 0, 0.1, 1)' });
+  }
+  function reset() {
+    if (!cooking) return;
+    cooking = false;
+    timers.forEach(clearTimeout); timers = [];
+    hero.classList.remove('is-cooking', 'is-served');
+    title.classList.remove('is-food');
+    food.settled = false;
+    food.letters.forEach(({ el }) => el.classList.add('is-gone'));
+    letters.forEach((l, i) => { settle(l); l.busy = false; knock(l, 350 + i * 80); });
+    wake();
+  }
+
+  // the big photo loads only once someone reaches for the dish
+  const warm = () => { dialog.querySelector('img').loading = 'eager'; };
+  button.addEventListener('pointerenter', warm);
+  button.addEventListener('click', (e) => {
+    warm();
+    if (!cooking && (still() || !letters.length)) return; // the button's own command opens the dialog
+    e.preventDefault(); e.stopPropagation();
+    if (cooking) serve(); else cook(); // a second click skips ahead
+  });
+  dialog.addEventListener('close', reset);
+  document.addEventListener('click', () => { if (!dialog.open) reset(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dialog.open) reset(); });
+  pause.addEventListener('click', wake);
+  document.addEventListener('visibilitychange', wake);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(hero);
+  new ResizeObserver(measure).observe(hero);
 })();
 
 // ---------- CountUp: project numbers run up once, the first time they are seen ----------
